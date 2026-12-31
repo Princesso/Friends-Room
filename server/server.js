@@ -15,7 +15,16 @@ function createServer() {
     console.log('new Client connected');
 
     socket.on('createMessage', (message) => {
-      console.log('create meaasage', message);
+      if (
+        !message ||
+        typeof message !== 'object' ||
+        Array.isArray(message) ||
+        typeof message.from !== 'string' ||
+        typeof message.text !== 'string'
+      ) {
+        return;
+      }
+      console.log('create message', message);
       io.emit('newMessage', {
         from: message.from,
         text: message.text,
