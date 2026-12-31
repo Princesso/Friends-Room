@@ -1,21 +1,28 @@
 {
   "name": "friends-room",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A chat room for different groups of people using sockets",
+  "main": "server/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start:dev": "npx nodemon server/server.js",
-    "start": "node server/server.js"
+    "test": "node --test",
+    "start:dev": "node --watch server/server.js",
+    "start": "node server/server.js",
+    "lint": "eslint . --max-warnings=0"
   },
   "engines": {
-    "node": "11.6.0"
+    "node": "^22.18.0 || >=24.0.0"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.16.4",
-    "nodemon": "^1.18.10",
-    "socket.io": "^2.2.0"
-  }
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "socket.io-client": "^4.8.4"
+  },
+  "private": true
 }
